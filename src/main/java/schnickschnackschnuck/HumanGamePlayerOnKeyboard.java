@@ -21,7 +21,7 @@ public class HumanGamePlayerOnKeyboard extends AbstractGamePlayer {
 				return new UnknownChoice();
 			}
 
-			if (choice >= choices.size() || choice < 0) {
+			if (choice >= choices.size() || 0 > choice) {
 				return new UnknownChoice();
 			} else {
 				return choices.get(choice);

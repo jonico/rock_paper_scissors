@@ -17,7 +17,7 @@ public class SelectGamePlayerOnKeyboard implements SelectGamePlayer {
 			printPlayers(playerNumber, players);
 			try {
 				playerSelection = scanner.nextInt();
-				if (playerSelection < 0 || playerSelection >= players.size()) {
+				if (0 > playerSelection || playerSelection >= players.size()) {
 					return new UnknownGamePlayer();
 				} else {
 					askForPlayerName();
