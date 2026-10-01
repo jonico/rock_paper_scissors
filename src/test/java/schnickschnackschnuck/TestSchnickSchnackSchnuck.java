@@ -12,18 +12,22 @@ public class TestSchnickSchnackSchnuck {
 
 	private static final String GAME_BEGINS = "A new game between foo and bar begins ...";
 
-	private static final String PROLOG = "Welcome to a new season of games!\n\n"
-			+ "Please select your players!\n\n"
-			+ "(0) Computer player that selects a random choice\n"
-			+ "(1) Human player on keyboard\n"
-			+ "Please make your choice for player 1 by entering the number displayed in (brackets): "
-			+ "Please provide a name for this player: "
-			+ "(0) Computer player that selects a random choice\n"
-			+ "(1) Human player on keyboard\n"
-			+ "Please make your choice for player 2 by entering the number displayed in (brackets): "
-			+ "Please provide a name for this player: "
-			+ "For player 1, you have selected: foo (Computer player that selects a random choice).\n"
-			+ "For player 2, you have selected: bar (Computer player that selects a random choice).\n";
+	private static final String PROLOG = """
+			Welcome to a new season of games!
+			
+			Please select your players!
+			
+			(0) Computer player that selects a random choice
+			(1) Human player on keyboard
+			Please make your choice for player 1 by entering the number displayed in (brackets): \
+			Please provide a name for this player: \
+			(0) Computer player that selects a random choice
+			(1) Human player on keyboard
+			Please make your choice for player 2 by entering the number displayed in (brackets): \
+			Please provide a name for this player: \
+			For player 1, you have selected: foo (Computer player that selects a random choice).
+			For player 2, you have selected: bar (Computer player that selects a random choice).
+			""";
 
 	private static final Object EPILOG = "Do you like another game with the same players (y/n): "
 			+ "Do you like another game with different players (y/n): "

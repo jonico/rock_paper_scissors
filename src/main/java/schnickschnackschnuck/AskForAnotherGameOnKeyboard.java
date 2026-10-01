@@ -14,7 +14,7 @@ public class AskForAnotherGameOnKeyboard implements AskForAnotherGame {
 	}
 
 	private boolean askForAnotherGameWithMessage(String message) {
-		System.out.print(message);
+		IO.print(message);
 		try {
 			String answer = scanner.nextLine();
 			return "y".equals(answer);

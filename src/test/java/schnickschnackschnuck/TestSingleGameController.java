@@ -63,7 +63,7 @@ public class TestSingleGameController {
 						List<GameChoice> choices = (List<GameChoice>) (invocation
 								.getArguments()[0]);
 						return choices.isEmpty() ? new UnknownChoice()
-								: choices.get(0);
+								: choices.getFirst();
 					}
 				});
 
@@ -74,7 +74,7 @@ public class TestSingleGameController {
 						List<GameChoice> choices = (List<GameChoice>) (invocation
 								.getArguments()[0]);
 						return choices.isEmpty() ? new UnknownChoice()
-								: choices.get(choices.size() - 1);
+								: choices.getLast();
 					}
 				});
 
@@ -116,20 +116,20 @@ public class TestSingleGameController {
 	public void firstPlayerShouldWin() {
 		firstPlayerShouldWin(alwaysFirstChoice, alwaysLastChoice,
 				defaultGameChoices);
-		verify(alwaysFirstChoice).receiveFeedback(defaultGameChoices.get(0),
+		verify(alwaysFirstChoice).receiveFeedback(defaultGameChoices.getFirst(),
 				defaultGameChoices.get(2), GameChoiceComparisonResult.win);
 		verify(alwaysLastChoice).receiveFeedback(defaultGameChoices.get(2),
-				defaultGameChoices.get(0), GameChoiceComparisonResult.lose);
+				defaultGameChoices.getFirst(), GameChoiceComparisonResult.lose);
 
 		firstPlayerShouldWin(alwaysLastChoice, alwaysFirstChoice,
 				defaultGameChoicesReverseOrder);
 		verify(alwaysFirstChoice).receiveFeedback(
-				defaultGameChoicesReverseOrder.get(0),
+				defaultGameChoicesReverseOrder.getFirst(),
 				defaultGameChoicesReverseOrder.get(2),
 				GameChoiceComparisonResult.lose);
 		verify(alwaysLastChoice).receiveFeedback(
 				defaultGameChoicesReverseOrder.get(2),
-				defaultGameChoicesReverseOrder.get(0),
+				defaultGameChoicesReverseOrder.getFirst(),
 				GameChoiceComparisonResult.win);
 
 		firstPlayerShouldWin(alwaysRock, alwaysScissors, defaultGameChoices);
@@ -147,17 +147,17 @@ public class TestSingleGameController {
 		secondPlayerShouldWin(alwaysFirstChoice, alwaysLastChoice,
 				defaultGameChoicesReverseOrder);
 		verify(alwaysFirstChoice).receiveFeedback(
-				defaultGameChoicesReverseOrder.get(0),
+				defaultGameChoicesReverseOrder.getFirst(),
 				defaultGameChoicesReverseOrder.get(2),
 				GameChoiceComparisonResult.lose);
 		verify(alwaysLastChoice).receiveFeedback(
 				defaultGameChoicesReverseOrder.get(2),
-				defaultGameChoicesReverseOrder.get(0),
+				defaultGameChoicesReverseOrder.getFirst(),
 				GameChoiceComparisonResult.win);
 		verify(announcer).announceNewGame(alwaysFirstChoice, alwaysLastChoice);
 		verify(announcer).announceWinner(1, alwaysLastChoice);
 		verify(announcer).announcePlayerChoice(1, alwaysFirstChoice,
-				defaultGameChoicesReverseOrder.get(0));
+				defaultGameChoicesReverseOrder.getFirst());
 		verify(announcer).announcePlayerChoice(1, alwaysLastChoice,
 				defaultGameChoicesReverseOrder.get(2));
 		verify(announcer, never()).announceIntermediateResult(anyInt(),
@@ -183,14 +183,14 @@ public class TestSingleGameController {
 	public void TieAfter10Rounds() {
 		tie(alwaysFirstChoice, alwaysFirstChoice, defaultGameChoices);
 		verify(alwaysFirstChoice, times(20)).receiveFeedback(
-				defaultGameChoices.get(0), defaultGameChoices.get(0),
+				defaultGameChoices.getFirst(), defaultGameChoices.getFirst(),
 				GameChoiceComparisonResult.tie);
 
 		verify(announcer).announceNewGame(alwaysFirstChoice, alwaysFirstChoice);
 		verify(announcer, never()).announceWinner(anyInt(),
 				nullable(GamePlayer.class));
 		verify(announcer, times(2)).announcePlayerChoice(1, alwaysFirstChoice,
-				defaultGameChoices.get(0));
+				defaultGameChoices.getFirst());
 		verify(announcer, times(10)).announceIntermediateResult(anyInt(),
 				eq(GameChoiceComparisonResult.tie));
 		verify(announcer).announceTieAfterXRounds(
@@ -198,11 +198,11 @@ public class TestSingleGameController {
 
 		tie(alwaysFirstChoice, alwaysRock, defaultGameChoices);
 		verify(alwaysFirstChoice, times(10))
-				.receiveFeedback(defaultGameChoices.get(0), rock,
+				.receiveFeedback(defaultGameChoices.getFirst(), rock,
 						GameChoiceComparisonResult.tie);
 
 		verify(alwaysRock, times(10)).receiveFeedback(rock,
-				defaultGameChoices.get(0), GameChoiceComparisonResult.tie);
+				defaultGameChoices.getFirst(), GameChoiceComparisonResult.tie);
 
 		tie(tenTimesScissorsThenPaper, tenTimesScissorsThenRock,
 				defaultGameChoices);
