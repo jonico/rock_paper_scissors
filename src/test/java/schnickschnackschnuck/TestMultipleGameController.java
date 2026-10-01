@@ -10,9 +10,9 @@ import org.junit.runner.RunWith;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 
-@RunWith(MockitoJUnitRunner.class)
+@RunWith(MockitoJUnitRunner.Silent.class)
 public class TestMultipleGameController {
 
 	@InjectMocks
@@ -39,9 +39,9 @@ public class TestMultipleGameController {
 
 	@Before
 	public void intializeMocks() {
-		when(playerOne.provideChoice(anyListOf(GameChoice.class))).thenReturn(
+		when(playerOne.provideChoice(anyList())).thenReturn(
 				new Scissors());
-		when(playerOne.provideChoice(anyListOf(GameChoice.class))).thenReturn(
+		when(playerOne.provideChoice(anyList())).thenReturn(
 				new Paper());
 	}
 
@@ -49,10 +49,10 @@ public class TestMultipleGameController {
 	public void testTheMainFLowWithOneGame() {
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(1),
-						anyListOf(GamePlayer.class))).thenReturn(playerOne);
+						anyList())).thenReturn(playerOne);
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(2),
-						anyListOf(GamePlayer.class))).thenReturn(playerTwo);
+						anyList())).thenReturn(playerTwo);
 		multiGameController.play();
 		InOrder inOrder = inOrder(announcer, askForAnotherGame,
 				gamePlayerSelector, singleGameController);
@@ -75,30 +75,30 @@ public class TestMultipleGameController {
 	public void testTheMainFLowWithMultipleGames() {
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(1),
-						anyListOf(GamePlayer.class))).thenReturn(playerOne);
+						anyList())).thenReturn(playerOne);
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(2),
-						anyListOf(GamePlayer.class))).thenReturn(playerTwo);
+						anyList())).thenReturn(playerTwo);
 		when(askForAnotherGame.askForAnotherGameWithSamePlayers()).thenReturn(
 				true, true, false);
 		multiGameController.play();
 		verify(singleGameController, times(3)).play(playerOne, playerTwo,
 				availableGameChoices);
 		verify(gamePlayerSelector).selectGamePlayer(eq(1),
-				anyListOf(GamePlayer.class));
+				anyList());
 		verify(gamePlayerSelector).selectGamePlayer(eq(2),
-				anyListOf(GamePlayer.class));
+				anyList());
 	}
 
 	@Test
 	public void testTheMainFLowWithMultipleGamesAndPlayers() {
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(1),
-						anyListOf(GamePlayer.class))).thenReturn(playerOne,
+						anyList())).thenReturn(playerOne,
 				playerTwo, playerOne);
 		when(
 				gamePlayerSelector.selectGamePlayer(eq(2),
-						anyListOf(GamePlayer.class))).thenReturn(playerTwo,
+						anyList())).thenReturn(playerTwo,
 				playerOne, playerTwo);
 		when(askForAnotherGame.askForAnotherGameWithSamePlayers()).thenReturn(
 				true, true, false, true, false);
@@ -110,8 +110,8 @@ public class TestMultipleGameController {
 		verify(singleGameController, times(2)).play(playerTwo, playerOne,
 				availableGameChoices);
 		verify(gamePlayerSelector, times(3)).selectGamePlayer(eq(1),
-				anyListOf(GamePlayer.class));
+				anyList());
 		verify(gamePlayerSelector, times(3)).selectGamePlayer(eq(2),
-				anyListOf(GamePlayer.class));
+				anyList());
 	}
 }

@@ -1,6 +1,7 @@
 package schnickschnackschnuck;
 
 import static org.junit.Assert.*;
+import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.*;
 
 import org.junit.Before;
@@ -9,7 +10,7 @@ import org.junit.runner.RunWith;
 import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.invocation.InvocationOnMock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.mockito.stubbing.Answer;
 
 import java.util.List;
@@ -55,7 +56,7 @@ public class TestSingleGameController {
 		singleGameController = new SingleGameController(
 				MAX_NUMBER_OF_ROUNDS_WITHOUT_CLEAR_WINNER, announcer);
 
-		when(alwaysFirstChoice.provideChoice(anyListOf(GameChoice.class)))
+		when(alwaysFirstChoice.provideChoice(anyList()))
 				.thenAnswer(new Answer<GameChoice>() {
 					public GameChoice answer(InvocationOnMock invocation) {
 						@SuppressWarnings("unchecked")
@@ -66,7 +67,7 @@ public class TestSingleGameController {
 					}
 				});
 
-		when(alwaysLastChoice.provideChoice(anyListOf(GameChoice.class)))
+		when(alwaysLastChoice.provideChoice(anyList()))
 				.thenAnswer(new Answer<GameChoice>() {
 					public GameChoice answer(InvocationOnMock invocation) {
 						@SuppressWarnings("unchecked")
@@ -77,36 +78,36 @@ public class TestSingleGameController {
 					}
 				});
 
-		when(alwaysRock.provideChoice(anyListOf(GameChoice.class))).thenReturn(
+		when(alwaysRock.provideChoice(anyList())).thenReturn(
 				rock);
 
-		when(alwaysScissors.provideChoice(anyListOf(GameChoice.class)))
+		when(alwaysScissors.provideChoice(anyList()))
 				.thenReturn(scissors);
 
-		when(alwaysPaper.provideChoice(anyListOf(GameChoice.class)))
+		when(alwaysPaper.provideChoice(anyList()))
 				.thenReturn(paper);
 
 		when(
 				nineTimesScissorsThenPaper
-						.provideChoice(anyListOf(GameChoice.class)))
+						.provideChoice(anyList()))
 				.thenReturn(scissors, scissors, scissors, scissors, scissors,
 						scissors, scissors, scissors, scissors, paper);
 
 		when(
 				nineTimesScissorsThenRock
-						.provideChoice(anyListOf(GameChoice.class)))
+						.provideChoice(anyList()))
 				.thenReturn(scissors, scissors, scissors, scissors, scissors,
 						scissors, scissors, scissors, scissors, rock);
 
 		when(
 				tenTimesScissorsThenPaper
-						.provideChoice(anyListOf(GameChoice.class)))
+						.provideChoice(anyList()))
 				.thenReturn(scissors, scissors, scissors, scissors, scissors,
 						scissors, scissors, scissors, scissors, scissors, paper);
 
 		when(
 				tenTimesScissorsThenRock
-						.provideChoice(anyListOf(GameChoice.class)))
+						.provideChoice(anyList()))
 				.thenReturn(scissors, scissors, scissors, scissors, scissors,
 						scissors, scissors, scissors, scissors, scissors, rock);
 	}
@@ -160,7 +161,7 @@ public class TestSingleGameController {
 		verify(announcer).announcePlayerChoice(1, alwaysLastChoice,
 				defaultGameChoicesReverseOrder.get(2));
 		verify(announcer, never()).announceIntermediateResult(anyInt(),
-				any(GameChoiceComparisonResult.class));
+				nullable(GameChoiceComparisonResult.class));
 
 		secondPlayerShouldWin(alwaysScissors, alwaysRock, defaultGameChoices);
 		verify(alwaysRock).receiveFeedback(rock, scissors,
@@ -187,7 +188,7 @@ public class TestSingleGameController {
 
 		verify(announcer).announceNewGame(alwaysFirstChoice, alwaysFirstChoice);
 		verify(announcer, never()).announceWinner(anyInt(),
-				any(GamePlayer.class));
+				nullable(GamePlayer.class));
 		verify(announcer, times(2)).announcePlayerChoice(1, alwaysFirstChoice,
 				defaultGameChoices.get(0));
 		verify(announcer, times(10)).announceIntermediateResult(anyInt(),
@@ -222,7 +223,7 @@ public class TestSingleGameController {
 				GameUtils.emptyGameChoiceList());
 		verify(announcer).announceNewGame(alwaysFirstChoice, alwaysLastChoice);
 		verify(announcer, never()).announceWinner(anyInt(),
-				any(GamePlayer.class));
+				nullable(GamePlayer.class));
 		verify(announcer, never()).announceTieAfterXRounds(anyInt());
 		verify(announcer).announceUnkownAfterXRounds(
 				MAX_NUMBER_OF_ROUNDS_WITHOUT_CLEAR_WINNER);
